@@ -1,0 +1,184 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Chat {
+  id: String!
+  user_id: String!
+  user: User
+}
+
+type Message {
+  id: String!
+  content: String!
+  chat_id: String!
+  chat: Chat
+  user_id: String!
+  user: User
+}
+
+type User {
+  id: String!
+  name: String!
+  username: String!
+  active: Boolean!
+  socket_id: String
+  created_at: DateTime!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type PaginationMetadata {
+  total: Int
+  current_page: Int
+  items_per_page: Int
+  total_pages: Int
+}
+
+type UserPaginationResultOutput {
+  items: [User!]!
+  meta: PaginationMetadata!
+}
+
+type DoneResponseOutput {
+  done: Boolean!
+}
+
+type ChatPaginationResultOutput {
+  items: [Chat!]!
+  meta: PaginationMetadata!
+}
+
+type MessagePaginationResultOutput {
+  items: [Message!]!
+  meta: PaginationMetadata!
+}
+
+type RefreshTokenOutput {
+  access_token: String!
+  expires_in: Int!
+}
+
+type LoginUserOutput {
+  user: User!
+  access_token: String!
+  refresh_token: String!
+  expires_in: Int!
+}
+
+type Query {
+  users(filter: FindAllUserInput!): UserPaginationResultOutput!
+  user(id: String!): User!
+  chats(filter: FindAllChatInput!): ChatPaginationResultOutput!
+  chat(id: String!): Chat!
+  messages(filter: FindAllMessageInput!): MessagePaginationResultOutput!
+  message(id: String!): Message!
+}
+
+input FindAllUserInput {
+  pagination: PaginationInput!
+  sort: SortInput
+  name: MatchInput
+  socket_id: MatchInput
+}
+
+input PaginationInput {
+  limit: Int!
+  page: Int!
+}
+
+input SortInput {
+  by: String!
+  type: String!
+}
+
+input MatchInput {
+  value: String!
+  op: String!
+}
+
+input FindAllChatInput {
+  pagination: PaginationInput!
+  sort: SortInput
+  user_id: JSON
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
+
+input FindAllMessageInput {
+  pagination: PaginationInput!
+  sort: SortInput
+  content: MatchInput
+  chat_id: JSON
+  user_id: JSON
+}
+
+type Mutation {
+  createUser(createUserInput: CreateUserInput!): User!
+  updateUser(updateUserInput: UpdateUserInput!): User!
+  removeUser(id: String!): DoneResponseOutput!
+  createChat(createChatInput: CreateChatInput!): Chat!
+  updateChat(updateChatInput: UpdateChatInput!): Chat!
+  removeChat(id: String!): DoneResponseOutput!
+  createMessage(createMessageInput: CreateMessageInput!): Message!
+  updateMessage(updateMessageInput: UpdateMessageInput!): Message!
+  removeMessage(id: String!): DoneResponseOutput!
+  loginUser(loginInput: LoginInput!): LoginUserOutput!
+  refreshTokenUser(refreshTokenInput: RefreshTokenInput!): RefreshTokenOutput!
+}
+
+input CreateUserInput {
+  name: String!
+  username: String!
+  password: String!
+  refresh_token: String
+  active: Boolean
+  socket_id: String
+}
+
+input UpdateUserInput {
+  name: String
+  username: String
+  password: String
+  refresh_token: String
+  active: Boolean
+  socket_id: String
+  id: String!
+}
+
+input CreateChatInput {
+  user_id: String!
+}
+
+input UpdateChatInput {
+  user_id: String
+  id: String!
+}
+
+input CreateMessageInput {
+  content: String!
+  chat_id: String!
+  user_id: String!
+}
+
+input UpdateMessageInput {
+  content: String
+  chat_id: String
+  user_id: String
+  id: String!
+}
+
+input LoginInput {
+  username: String!
+  password: String!
+}
+
+input RefreshTokenInput {
+  refresh_token: String!
+}
