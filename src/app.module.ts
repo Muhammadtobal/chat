@@ -14,6 +14,7 @@ import { GraphQLModule } from "@nestjs/graphql";
 import { ApolloDriver, ApolloDriverConfig } from "@nestjs/apollo";
 import { SocketEventModule } from './shared/socket_event/socket_event.module';
 import { AuthModule } from "./auth/auth.module";
+import { FirebaseModule } from './firebase/firebase.module';
 
 @Module({
   imports: [
@@ -64,7 +65,7 @@ import { AuthModule } from "./auth/auth.module";
           ? [ApolloServerPluginLandingPageLocalDefault()]
           : [],
     }),
-    UserModule, ChatModule, MessageModule, SocketEventModule, AuthModule],
+    UserModule, ChatModule, MessageModule, SocketEventModule, AuthModule, FirebaseModule],
   controllers: [AppController],
   providers: [AppService],
 })
